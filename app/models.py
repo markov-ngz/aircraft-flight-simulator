@@ -14,7 +14,7 @@ class User(Base):
     email : Mapped[str] = mapped_column(nullable=False, unique= True)
     password: Mapped[str] = mapped_column(nullable=False)
     created_at: Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True),nullable=False, server_default=text('now()'))
-    phone_number : Mapped[str] = mapped_column()
+    phone_number : Mapped[str] = mapped_column(nullable=True)
     posts: Mapped[List["Post"]] = relationship( back_populates='user')
 
     # def __repr__(self) -> int:
