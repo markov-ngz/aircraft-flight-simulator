@@ -2,7 +2,7 @@ import datetime
 from typing import List
 from xmlrpc.client import SERVER_ERROR
 from sqlalchemy import  Column, DateTime, ForeignKey, Integer, String, Table, text
-from database import Base
+from .database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 

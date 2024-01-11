@@ -1,11 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import models
-from database import engine
-from routers import  user, auth
-from config import settings
+from app import models
+from app.database import engine
+from app.routers import  user, auth
+from app.config import settings
 
-models.Base.metadata.create_all(bind=engine)
+# models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
@@ -21,7 +21,7 @@ app.add_middleware(
 app.include_router(user.router)
 app.include_router(auth.router)
 
-@app.get("/")
+@app.get("/",status_code=200)
 def root():
     return {"message":"welcome to my api"}
 
