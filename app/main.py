@@ -1,3 +1,5 @@
+import os, sys
+sys.path.insert(0, os.path.abspath(".."))
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app import models
@@ -9,12 +11,12 @@ from app.config import settings
 
 app = FastAPI()
 
-origins = ["*"]
+origins = ["127.0.0.1, localhost"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET,POST"],
     allow_headers=["*"],
 )
 

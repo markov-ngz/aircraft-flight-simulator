@@ -6,6 +6,8 @@ from sqlalchemy import create_engine
 from app.database import get_db, Base
 import pytest
 from app.oauth2 import create_access_token
+from datetime import datetime, timedelta
+from jose import jwt
 
 # added _test to the database to connect to test databse
 SQLALCHEMY_DATABASE_URL = f"postgresql://{settings.database_username}:{settings.database_password}@{settings.database_hostname}:{settings.database_port}/{settings.database_name}_test"
@@ -63,3 +65,14 @@ def authorized_client(client, token):
     }
 
     return client
+
+@pytest.fixture
+def invalid_token(test_user):
+    to_encode = {"user_id": test_user['id']}.copy()
+
+    expire = datetime.utcnow() + timedelta(microseconds=1)
+    to_encode.update({"exp":expire})
+
+    encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
+
+    return encoded_jwt

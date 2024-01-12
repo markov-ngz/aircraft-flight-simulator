@@ -2,6 +2,7 @@ from app import schemas
 from jose import jwt
 from app.config import settings
 import pytest
+from app.oauth2 import oauth2_scheme
 
 def test_read_main(client):
     response = client.get("/")
@@ -37,3 +38,11 @@ def test_incorrect_login(client,email, password, status_code):
     assert response.status_code == status_code
     if status_code == 403:
         assert response.json().get('detail') == 'Invalid Credentials'
+
+def test_verify_invalid_token(client, invalid_token):
+    response = client.post('/verify_token',headers={'Authorization':f'Bearer {invalid_token}'})
+    assert response.status_code == 401
+
+def test_verify_token(client, token):
+    response = client.post('/verify_token',headers={'Authorization':f'Bearer {token}'})
+    assert response.status_code == 200

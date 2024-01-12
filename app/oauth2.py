@@ -30,6 +30,11 @@ def verify_access_token(token: str, credentials_exception):
 
         if id is None : 
             raise credentials_exception
+        
+        expiration = payload.get("exp")
+        now = datetime.timestamp(datetime.now())
+        if expiration < now:
+            raise credentials_exception
     
         token_data = schemas.TokenData(id=id)
     except JWTError:
