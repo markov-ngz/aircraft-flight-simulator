@@ -25,3 +25,12 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     id : Optional[str] = None
+
+class TranslationBase(BaseModel):
+    lang_origin: str
+    lang_target: str
+    text_origin: str
+    text_target: str
+
+    class Config:
+        orm_mode = True

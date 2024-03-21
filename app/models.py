@@ -18,6 +18,13 @@ class User(Base):
 
     # def __repr__(self) -> int:
     #    return f"<User id={self.id}>"
+class Translation(Base):
+    __tablename__ = 'translation'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lang_origin: Mapped[str] = mapped_column(nullable=False)
+    lang_target:Mapped[str] = mapped_column(nullable=False)
+    text_origin:Mapped[str] = mapped_column(nullable=False)
+    text_target:Mapped[str] = mapped_column(nullable=False)
 
 
 
