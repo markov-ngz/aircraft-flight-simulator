@@ -1,6 +1,7 @@
 pipeline {
-    agent { label 'Jenkins-Agent'}
-      }
+    agent { label 'docker-agent-alpine'}
+
+    stages {    
     stage("Cleanup Workspace"){
         steps {
             cleanWs()
@@ -28,3 +29,5 @@ pipeline {
             '''
         }
     }
+    }
+}
