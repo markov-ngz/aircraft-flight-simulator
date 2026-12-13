@@ -1,0 +1,33 @@
+[project]
+name = "aircraft-flight-simulator"
+version = "0.1.0"
+description = "Application for a simulation of aircraft flight data. Send by Mavlink2 protocol to a target host/port"
+readme = "README.md"
+authors = [
+    { name = "markov-ngz" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pymavlink==2.4.50",
+    "pyyaml==6.0.3",
+    "pydantic==2.14.3",
+]
+
+[project.scripts]
+aircraft-flight-simulator = "aircraft_flight_simulator.cli.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "ruff==0.17.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]

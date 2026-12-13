@@ -1,0 +1,73 @@
+schema_version: 2
+
+simulation_scenarios:
+  - name: basic_sim
+    flight_plan: basic_flight
+    aircraft: quadcopter_1
+    random_seed: 42
+    environment:
+      steady_wind_ned: { n: 3.0, e: 0.0, d: 0.0 }
+      ground_temperature_c: 20.0
+      ground_pressure_hpa: 1013.25
+    config:
+      soc_warning_ratio: 0.30
+      soc_critical_ratio: 0.20
+    events:
+      - event: wind_gust
+        trigger:
+          progression_percentage: 80.0
+        wind_ned: { n: 8.0, e: 2.0, d: 0.0 }
+        duration_s: 10.0
+      - event: physical_fault
+        trigger:
+          random: 
+        kind: battery_resistance_loss
+        magnitude: 2.0
+      - event: capability_degradation
+        trigger:
+          sim_time_s: 70.0
+        kind: gps_loss
+
+
+aircrafts:
+  - name: quadcopter_1
+    identity:
+      system_id: 1
+      component_id: 1
+    airframe:
+      mass_kg: 1.5
+      drag_area_m2: 0.03
+    powertrain:
+      battery:
+        capacity_mah: 5200.0
+        nominal_voltage: 14.8
+        full_charge_voltage: 16.8
+        discharge_cutoff_voltage: 13.2
+        internal_resistance_ohm: 0.005
+      propulsor:
+        base_max_thrust_n: 30.0
+        reference_voltage_v: 15.0
+      base_power_watts: 10.0
+      propulsive_efficiency: 0.65
+      actuator_disk_area_m2: 0.25
+
+flight_plans:
+  - name: basic_flight
+    origin:
+      lat: 48.8566
+      lon: 2.3522
+      altitude_amsl: 100.0
+    waypoints:
+      - lat: 48.8567
+        lon: 2.3522
+        altitude_amsl: 120.0
+        commanded_speed_mps: 5.0
+        tolerance_radius_m: 2.0
+        hold_time_s: 2.0
+      - lat: 48.8568
+        lon: 2.3523
+        altitude_amsl: 110.0
+        commanded_speed_mps: 5.0
+        tolerance_radius_m: 2.0
+        hold_time_s: 5.0
+

@@ -1,0 +1,22 @@
+line-length = 88
+target-version = "py313"
+
+[lint]
+# Enable standard pycodestyle (E, W), Pyflakes (F), pep8-naming (N), isort (I), and type-checking rules (UP)
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "N",   # pep8-naming
+    "I",   # isort (import order)
+    "UP",  # pyupgrade (modern Python syntax)
+    "B",   # flake8-bugbear (common design flaws)
+]
+
+# Disable conflicting rules (e.g., line-length conflicts handled by ruff format)
+ignore = [
+    "E501", # Line too long (handled by formatter)
+]
+
+[lint.isort]
+combine-as-imports = true

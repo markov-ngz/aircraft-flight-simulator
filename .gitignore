@@ -1,0 +1,9 @@
+.vibe
+skills-lock.json
+__pycache__
+*.lock
+*.log
+.pytest_cache
+.ruff_cache
+output
+.scratch
